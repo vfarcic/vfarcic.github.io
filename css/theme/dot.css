@@ -1,5 +1,213 @@
-/* Custom CSS to make code blocks wider */
+/*
+ * dot.css - shared deck style, loaded after moon.css by every deck built from
+ * the slides template. Matches the video text overlays: heavy white Inter with
+ * a soft shadow, amber accents (bars, square bullets, highlighted phrases).
+ *
+ * Markdown mapping:
+ *   ## text                  big white statement
+ *   ### text                 amber uppercase label (kicker / connector)
+ *   - item                   amber square bullets
+ *   <mark>phrase</mark>      dark text on an amber block
+ *   > text                   small action line (hands-on decks); unchanged from moon
+ *   <!-- .slide: class="statement" -->   left-aligned statement with an amber bar
+ *   <!-- .slide: class="points" -->      left-aligned label + list with an amber bar
+ *   <!-- .slide: class="quote" --> + > text   bold italic quote, amber quotation mark
+ *   - item <!-- .element: class="dim" -->  fade an item already covered
+ *
+ * Inter (SIL Open Font License) is self-hosted so decks work offline.
+ */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(./fonts/inter/inter-latin-wght-normal.woff2) format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(./fonts/inter/inter-latin-wght-italic.woff2) format("woff2-variations");
+}
+
+:root {
+  --dot-amber: #fbbf24;
+  --dot-amber-light: #fde68a;
+  --dot-ink: #0b0d14;
+  --dot-text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.5);
+
+  --r-background-color: #27313d;
+  --r-main-font: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --r-main-color: #ffffff;
+  --r-heading-font: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --r-heading-color: #ffffff;
+  --r-heading-line-height: 1.1;
+  --r-heading-letter-spacing: -0.015em;
+  --r-heading-text-transform: none;
+  --r-heading-font-weight: 800;
+  --r-heading-text-shadow: var(--dot-text-shadow);
+  --r-heading1-text-shadow: var(--dot-text-shadow);
+  --r-heading1-size: 3em;
+  --r-heading2-size: 1.9em;
+  --r-heading3-size: 0.85em;
+  --r-link-color: var(--dot-amber);
+  --r-link-color-dark: #d99e0b;
+  --r-link-color-hover: var(--dot-amber-light);
+  --r-selection-background-color: var(--dot-amber);
+  --r-selection-color: var(--dot-ink);
+}
+
+.reveal {
+  font-weight: 600;
+}
+
+.reveal p,
+.reveal li {
+  text-shadow: var(--dot-text-shadow);
+}
+
+/* Label: amber, uppercase, tracked out. */
+.reveal h3 {
+  color: var(--dot-amber);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Highlighted phrase. */
+.reveal mark {
+  background: var(--dot-amber);
+  color: var(--dot-ink);
+  padding: 0 0.18em;
+  text-shadow: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Square amber bullets. */
+.reveal ul {
+  list-style: none;
+}
+
+.reveal ul > li {
+  position: relative;
+  padding-left: 1em;
+  margin: 0.35em 0;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.reveal ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.4em;
+  width: 0.36em;
+  height: 0.36em;
+  background: var(--dot-amber);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.reveal ol > li {
+  font-weight: 800;
+}
+
+.reveal ol > li::marker {
+  color: var(--dot-amber);
+}
+
+/* Quote slide: bold italic, big amber quotation mark, amber bar under it.
+   Scoped to class="quote" so hands-on decks keep small > action lines. */
+.reveal .slides section.quote blockquote {
+  width: 80%;
+  padding: 0;
+  margin: 0.5em auto;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  text-align: left;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.6em;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.reveal .slides section.quote blockquote::before {
+  content: "\201C";
+  display: block;
+  height: 0.5em;
+  color: var(--dot-amber);
+  font: normal 900 2.4em/0.85 Georgia, serif;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+
+.reveal .slides section.quote blockquote::after,
+.reveal .slides section.statement > :first-child::before,
+.reveal .slides section.points > :first-child::before {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--dot-amber);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.reveal .slides section.quote blockquote::after {
+  margin-top: 0.6em;
+}
+
+.reveal .slides section.quote blockquote p {
+  margin: 0;
+}
+
+/* Statement and points slides: left-aligned block, amber bar on top. */
+.reveal .slides section.statement,
+.reveal .slides section.points {
+  text-align: left;
+}
+
+.reveal .slides section.statement > :first-child::before,
+.reveal .slides section.points > :first-child::before {
+  margin-bottom: 0.5em;
+}
+
+.reveal .slides section.statement h2 {
+  font-size: 2.2em;
+}
+
+.reveal .slides section.points h3 {
+  margin-bottom: 0.6em;
+}
+
+.reveal .slides section.points ul {
+  display: block;
+  margin-left: 0;
+}
+
+.reveal .slides section.points ul > li {
+  font-size: 1.15em;
+}
+
+/* De-emphasize items already covered: - item <!-- .element: class="dim" --> */
+.reveal .dim {
+  opacity: 0.4;
+}
+
+.reveal .dim mark {
+  background: none;
+  color: inherit;
+}
+
+/* Code blocks: wider, smaller. */
 .reveal pre {
   width: 98% !important;
   font-size: 0.5em !important;
+}
+
+.reveal code {
+  text-shadow: none;
 }

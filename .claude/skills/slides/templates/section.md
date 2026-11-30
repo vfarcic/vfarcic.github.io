@@ -38,6 +38,33 @@ Note:
 BULLETS SLIDE — use ONLY when there are genuinely important things the audience must remember. Two to four short bullets, never sentences. Anything explanatory goes in the notes, not on the slide.
 
 
+<!-- .slide: class="statement" -->
+
+## One key line, with the <mark>key phrase.</mark>
+
+Note:
+STATEMENT SLIDE (css/theme/dot.css) — a manuscript's key line, left-aligned under an amber bar. Highlight the phrase that lands, keeping trailing punctuation inside the mark. For a section divider, put a `###` label above the `##` heading.
+
+
+<!-- .slide: class="points" -->
+
+### Amber label
+
+- Already covered <!-- .element: class="dim" -->
+- Current point
+
+Note:
+POINTS SLIDE — a label plus a short list. To build a list across slides, repeat it cumulatively and dim the items already covered, so each slide keeps its own notes.
+
+
+<!-- .slide: class="quote" -->
+
+> A quotable line.
+
+Note:
+QUOTE SLIDE — bold italic with an amber quotation mark. Without class="quote", `>` stays a small action line for hands-on demo slides.
+
+
 ## Pick an issue
 
 ```text

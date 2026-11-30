@@ -1,5 +1,6 @@
 # Talks
 
+* [What's Your Job When Agents Do the Work? DevOps and Platform Engineering in the AI Era](ai/devops-with-ai.html) ([Abstract](https://github.com/vfarcic/vfarcic.github.io/blob/master/ai/abstracts/devops-with-ai.md))
 * [Everything You Wanted to Know About Inference But Were Afraid to Ask](ai/inference-concepts.html) ([Abstract](https://github.com/vfarcic/vfarcic.github.io/blob/master/ai/abstracts/inference-concepts.md))
 * [Choose Your Own Adventure: Inference](ai/inference-vote.html) ([Abstract](https://github.com/vfarcic/vfarcic.github.io/blob/master/ai/abstracts/inference-vote.md))
 * Your Agents Scale. Your Laptop Doesn't. Running an Agent Fleet on Kubernetes ([Abstract](https://github.com/vfarcic/vfarcic.github.io/blob/master/ai/abstracts/agent-fleet-kubernetes.md))

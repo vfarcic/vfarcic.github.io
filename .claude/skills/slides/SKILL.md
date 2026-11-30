@@ -55,7 +55,7 @@ For each slide, pick the leanest type that works. See `templates/section.md` for
    ```
    This is the default. If you're tempted to put a sentence on the slide, put it in the note and find an image instead.
 2. **Diagram sequence** — for anything structural (flows, architectures, build-ups). Produced as an **image sequence** via the `diagram` skill, then shown as consecutive image slides so advancing = animation. See "Diagrams" below.
-3. **Bullets** — ONLY when there are genuinely must-remember points. 2–4 short fragments, never sentences. Explanation goes in the note.
+3. **Bullets** — ONLY when there are genuinely must-remember points. 2–4 short fragments, never sentences. Explanation goes in the note. For a conceptual talk's key lines, use the `statement`, `points`, and `quote` slide classes from `css/theme/dot.css` (examples in `templates/section.md`) instead of screenshots of video text overlays.
 4. **Headings** — for the cover and section dividers. Alternating `##`/`###`, no body.
 5. **Demo cue** — for hands-on material, this is the primary slide type. Put shell commands in ```` ```sh ```` blocks and agent prompts in ```` ```text ```` blocks. Put presenter actions (open, approve, switch, inspect) on the slide as short `>` lines, with links to anything to open, so the slide is self-evident. A demo beat without a command or prompt can use a short conceptual heading; do not leave an empty slide. Split long demos into short, executable beats.
 
